@@ -2,6 +2,12 @@
 
 ## Hyperview 5.7 (October 05, 2026)
 
+```{raw} html
+<div class="pb-3">
+<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1238416420?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Hyperview DCIM 5.7 Software Release"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+</div>
+```
+
 This section covers significant changes and bug fixes in Hyperview 5.7.x since version 5.6.x
 
 :::{important}
@@ -33,7 +39,7 @@ Racks can now display a temperature heat map in the 2D, 3D, and rack elevation v
 
 ### Enhanced Feature: Notification - Alarm Policies
 
-"Warning only" has been added as an option for alarm policies.
+Added "Warning only" as an option for alarm policies.
 
 ### Enhanced Feature: Multi-tab Support
 
@@ -76,6 +82,12 @@ Podman is now fully supported by the Data Collector installer. See {ref}`Setting
 ### Changes in version 5.7.1
 
 - **AS-21196** Updated backend dependency packages.
+
+### Changes in version 5.7.2
+
+- **AS-21262** Fixed a bug that reduced the efficiency of background task lookups.
+- **AS-21264** Fixed a bug that could cause a segfault under certain conditions.
+- **AS-21266** Updated backend dependency packages.
 
 ## Hyperview 5.6 (June 02, 2026)
 
