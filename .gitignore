@@ -12,4 +12,6 @@ pyvenv.cfg
 .claude/
 .devcontainer/
 CLAUDE.md
-.playwright*/
+.claude-plugin/
+plugins/
+playwright*/
