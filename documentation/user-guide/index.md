@@ -11,5 +11,6 @@ search/index
 layout-management/index
 alarm-management/index
 sensor-management/index
+carbon-footprint-report/index
 user-accounts/index
 ```
