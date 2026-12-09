@@ -89,6 +89,30 @@ Podman is now fully supported by the Data Collector installer. See {ref}`Setting
 - **AS-21264** Fixed a bug that could cause a segfault under certain conditions.
 - **AS-21266** Updated backend dependency packages.
 
+### Changes in version 5.7.3
+
+- **AS-21297** Optimized database connection configuration.
+- **AS-21310** Added various optimizations to steady-state internal application tasks.
+- **AS-21317** Updated backend dependency packages.
+
+### Changes in version 5.7.4
+
+- **AS-21340** Fixed a bug that could cause errors when viewing circuit connections.
+- **AS-21344** Fixed a bug that could cause errors when searching for assets with multiple serial numbers.
+- **AS-21345** Updated backend dependency packages.
+- **AS-21347** Added a warning to the SAML domain field.
+- **AS-21349** Fixed a bug that under certain conditions could cause certain grid data to be out of date.
+
+### Changes in version 5.7.5
+
+- **AS-21414** Fixed a bug that could allow a non-administrator authenticated user to create an API Client.
+- **AS-21427** Updated dependency packages.
+
+### Changes in version 5.7.6
+
+- **AS-21431** Improved data collector authentication workflow.
+- **AS-21442** Updated dependency packages.
+
 ## Hyperview 5.6 (June 02, 2026)
 
 This section covers significant changes and bug fixes in Hyperview 5.6.x since version 5.5.x
