@@ -246,6 +246,38 @@ The Token Encryption Certificate serves two purposes when you configure your ide
 If you are using **Entra ID**, please refer to the {ref}`Microsoft Entra ID SAML Configuration Guide<entra-id-saml-configuration-doc>`.
 :::
 
+### Populating first and last names for provisioned users
+
+When a user is auto-provisioned through SAML SSO (see "User provisioning" above), Hyperview sets the account's First Name and Last Name from attributes in the SAML assertion. If these fields are blank after a user's first sign-in, your identity provider is either not sending the name attributes or not sending them in the format Hyperview expects.
+
+Configure your identity provider to include the following attributes in the SAML 2.0 Attribute Statement, each with the NameFormat `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`:
+
+:::{list-table}
+:header-rows: 1
+:align: left
+* - Hyperview field
+  - Attribute Name
+* - First Name
+  - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname`
+* - Last Name
+  - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname`
+:::
+
+For example:
+
+```xml
+<saml:AttributeStatement>
+  <saml:Attribute Name="http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname"
+                  NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:basic">
+    <saml:AttributeValue xsi:type="xs:string">John</saml:AttributeValue>
+  </saml:Attribute>
+  <saml:Attribute Name="http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname"
+                  NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:basic">
+    <saml:AttributeValue xsi:type="xs:string">Doe</saml:AttributeValue>
+  </saml:Attribute>
+</saml:AttributeStatement>
+```
+
 (managing-api-clients-doc)=
 ## Managing API clients
 
