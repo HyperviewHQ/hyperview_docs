@@ -161,6 +161,7 @@ You cannot delete groups that have associated users. As of Hyperview 1.5, you mu
 
 A success message will appear, and the group will no longer be listed in the Groups grid.
 
+(user-provisioning-doc)=
 ## User provisioning
 
 You can auto-provision user accounts for users who sign in through an external identity provider — either Microsoft (Azure AD) or a SAML 2.0 identity provider. You map a domain to a default user role and default groups; matching users are provisioned automatically the first time they sign in with their external login, so you do not need to create their accounts manually.
@@ -248,22 +249,22 @@ If you are using **Entra ID**, please refer to the {ref}`Microsoft Entra ID SAML
 
 ### Populating first and last names for provisioned users
 
-When a user is auto-provisioned through SAML SSO (see "User provisioning" above), Hyperview sets the account's First Name and Last Name from attributes in the SAML assertion. If these fields are blank after a user's first sign-in, your identity provider is either not sending the name attributes or not sending them in the format Hyperview expects.
+When a user is auto-provisioned through SAML SSO (see {ref}`User provisioning<user-provisioning-doc>`), Hyperview sets the account's First Name and Last Name from attributes in the SAML assertion. If these fields are blank after a user's first sign-in, your identity provider is either not sending the name attributes or not sending them in the format Hyperview expects.
 
-Configure your identity provider to include the following attributes in the SAML 2.0 Attribute Statement, each with the NameFormat `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`:
+Configure your identity provider to include the following attributes in the SAML 2.0 Attribute Statement, each with `NameFormat` set to `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`:
 
 :::{list-table}
 :header-rows: 1
 :align: left
 * - Hyperview field
-  - Attribute Name
+  - SAML attribute name
 * - First Name
   - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname`
 * - Last Name
   - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname`
 :::
 
-For example:
+Excerpt:
 
 ```xml
 <saml:AttributeStatement>

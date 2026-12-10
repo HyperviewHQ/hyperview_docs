@@ -31,12 +31,11 @@ For manually added assets, these properties can be set individually or in bulk u
 To avoid overwriting values that users have set, Hyperview applies the following rules to the Name property of an asset:
 
 - When an asset is discovered for the first time, its name is taken from the discovery definition.
-- If the asset's name came from discovery and the display name is later changed on the device itself, the name is updated in Hyperview the next time the asset is discovered.
-- Users can override the name in Hyperview at any time.
-- If a user changes the name in Hyperview after the initial discovery, the user-defined name is kept when the asset is rediscovered.
-- If an asset was added manually and a discovery later merges with it, the manually entered name is kept.
+- If the asset's name came from discovery and the name is later changed on the device, Hyperview updates it the next time the asset is discovered.
+- Users can change the name in Hyperview at any time. A user-defined name is kept when the asset is rediscovered.
+- If an asset was added manually and a later discovery matches it to a discovered device, the manually entered name is kept.
 
-Assets added using the **Import** feature follow the same rules as manually added assets. Their names are not updated by discovery, because Hyperview assumes that you want to keep managing these names yourself.
+Assets added using the **Import** feature follow the same rules as manually added assets. Their names are not updated by discovery because Hyperview assumes that you want to keep managing these names yourself.
 
 :::{note}
 Depending on the protocol used, discovery can also populate the **DNS Hostname** and **Hostname** properties, which are visible on the asset's Properties page (*Dashboard → Information → Properties*). Users cannot edit these properties. They are only updated by discovery.
@@ -45,12 +44,16 @@ Depending on the protocol used, discovery can also populate the **DNS Hostname**
 If the names of manually added or imported assets need to follow the names reported by discovery, you can:
 
 - Use the API to read the asset's discovered properties and update the Name property with that information.
-- Use the [Hyperview CLI (hvcli)](https://github.com/HyperviewHQ/hvcli). The `update-asset-name` command updates the name of a single asset, identified by its asset ID. The `bulk-update-asset-name` command updates the names of multiple assets from a CSV file with `asset_id` and `new_name` columns. An [example CSV file](https://github.com/HyperviewHQ/hvcli/tree/main/example_input) is available in the hvcli repository. Run either command with the `--help` option for usage information. For download and configuration steps, see {ref}`Managing definitions with hvcli<hvcli-definitions>`. When configuring hvcli to update asset names, assign the API client a role that can update an asset name, such as Power User or above.
-- Delete the assets from Hyperview and rediscover them without manually setting the Name property. Future name changes on the device are then picked up by discovery. However, deleting an asset also removes its custom properties and historical data.
+- Use the [Hyperview CLI (hvcli)](https://github.com/HyperviewHQ/hvcli):
+  - `update-asset-name` updates the name of a single asset, identified by its asset ID.
+  - `bulk-update-asset-name` updates the names of multiple assets from a CSV file with `asset_id` and `new_name` columns. See the [example CSV file](https://github.com/HyperviewHQ/hvcli/tree/main/example_input).
 
-:::{warning}
-hvcli can modify data in Hyperview. Test bulk name changes on a small sample of assets before applying them to all assets.
-:::
+  Run either command with `--help` for usage information. For download and configuration steps, see {ref}`Managing definitions with hvcli<hvcli-definitions>`. Assign the API client a role that can update asset names, such as the Power User role or above.
+
+  :::{warning}
+  hvcli can modify data in Hyperview. Test bulk name changes on a small sample of assets before applying them to all assets.
+  :::
+- Delete the assets from Hyperview and rediscover them without manually setting the Name property. Future name changes on the device are then picked up by discovery. However, deleting an asset also removes its custom properties and historical data.
 
 For more information about discovering assets, see {ref}`Discoveries<discoveries-doc>`.
 
